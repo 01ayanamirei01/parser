@@ -1,0 +1,24 @@
+{% extends "parser_app/base.html" %}
+
+{% block title %}Последние новости{% endblock %}
+
+{% block content %}
+<h2>Последние 10 собранных новостей</h2>
+
+{% for article in articles %}
+<div class="card">
+    <div class="meta">
+        Источник: {{ article.source }} |
+        Страница: {{ article.page }} |
+        Дата парсинга: {{ article.parsed_at }}
+    </div>
+    <h3>{{ article.title }}</h3>
+    <p><a href="{{ article.link }}" target="_blank" rel="noopener noreferrer">{{ article.link }}</a></p>
+    <a class="btn" href="{% url 'article-detail' article.pk %}">Подробнее</a>
+</div>
+{% empty %}
+<div class="card">
+    <p>Пока нет собранных данных. Создайте ParseTask и запустите парсер.</p>
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "parser_app/base.html" %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="meta">
+        Источник: {{ article.source }} |
+        Страница: {{ article.page }} |
+        Дата парсинга: {{ article.parsed_at }}
+    </div>
+    <h2>{{ article.title }}</h2>
+    <p><strong>Ссылка:</strong> <a href="{{ article.link }}" target="_blank" rel="noopener noreferrer">{{ article.link }}</a></p>
+    <p><strong>Задача парсинга:</strong> {{ article.parse_task.name }}</p>
+    <p><a class="btn" href="/">Назад</a></p>
+</div>
+{% endblock %}
